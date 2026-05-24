@@ -918,17 +918,11 @@
                             loadPhase.style.display = 'none';
                             verify.style.display = 'block';
             
-                            document.getElementById('verify-btn').onclick = function(e) {
-                                e.preventDefault();
-            
-                                if (typeof _Hj === "function") {
-                                    _Hj();
-                                } else if (typeof _KB === "function") {
-                                    _KB();
-                                } else {
-                                    console.log("Locker function not found");
-                                }
-                            };
+                            document.getElementById('verify-btn').onclick = e => {
+                            e.preventDefault();
+                        
+                            _Hj();
+                        };
             
                         }, 3000);
                     }
