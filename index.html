@@ -755,7 +755,7 @@
                     <p class="note">▶ Experience Funny Random Events</p>
                 </div>
             </div>
-            <button class="download-btn" onclick="startDownload('_Hj()'); return false;">
+            <button class="download-btn" onclick="startDownload(''); return false;">
                 <img src="https://i.ibb.co/JjnGSGMN/downloads-2.png" class="download" alt="downloads">
                 Download Now</button>
         </div>
@@ -875,57 +875,68 @@
             </div>
 
             <script>
-                function startDownload(url) {
-                    const popup = document.getElementById('popup-overlay');
-                    const loadPhase = document.getElementById('loading-phase');
-                    const step = document.getElementById('step-text');
-                    const bar = document.getElementById('progress-bar');
-                    const txt = document.getElementById('progress-text');
-                    const verify = document.getElementById('verify-section');
-                    const title = document.getElementById('popup-title');
-
-                    popup.style.display = 'flex';
-                    document.body.style.overflow = 'hidden';
-
-                    loadPhase.style.display = 'block';
-                    verify.style.display = 'none';
-                    bar.style.width = '0%';
-                    txt.textContent = '0%';
-                    step.textContent = 'Initializing... 0%';
-                    title.textContent = 'Preparing your game...';
-
-                    const steps = [22, 53, 78, 95];
-                    const msgs = [
-                        'Connecting to servers...',
-                        'Downloading assets...',
-                        'Installing game files...',
-                        'Finalizing...'
-                    ];
-                    let i = 0;
-
-                    const interval = setInterval(() => {
-                        bar.style.width = steps[i] + '%';
-                        txt.textContent = steps[i] + '%';
-                        step.textContent = msgs[i] + ' ' + steps[i] + '%';
-                        i++;
-
-                        if (i === steps.length) {
-                            clearInterval(interval);
-                            setTimeout(() => {
-
-                                loadPhase.style.display = 'none';
-                                verify.style.display = 'block';
-
-                                document.getElementById('verify-btn').onclick = e => {
-                                    e.preventDefault();
-                                    window.location.href = url;
-                                };
-                            }, 3000);
-                        }
-                    }, 2000);
-                }
+            function startDownload() {
+                const popup = document.getElementById('popup-overlay');
+                const loadPhase = document.getElementById('loading-phase');
+                const step = document.getElementById('step-text');
+                const bar = document.getElementById('progress-bar');
+                const txt = document.getElementById('progress-text');
+                const verify = document.getElementById('verify-section');
+                const title = document.getElementById('popup-title');
+            
+                popup.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            
+                loadPhase.style.display = 'block';
+                verify.style.display = 'none';
+                bar.style.width = '0%';
+                txt.textContent = '0%';
+                step.textContent = 'Initializing... 0%';
+                title.textContent = 'Preparing your game...';
+            
+                const steps = [22, 53, 78, 95];
+                const msgs = [
+                    'Connecting to servers...',
+                    'Downloading assets...',
+                    'Installing game files...',
+                    'Finalizing...'
+                ];
+            
+                let i = 0;
+            
+                const interval = setInterval(() => {
+                    bar.style.width = steps[i] + '%';
+                    txt.textContent = steps[i] + '%';
+                    step.textContent = msgs[i] + ' ' + steps[i] + '%';
+            
+                    i++;
+            
+                    if (i === steps.length) {
+                        clearInterval(interval);
+            
+                        setTimeout(() => {
+                            loadPhase.style.display = 'none';
+                            verify.style.display = 'block';
+            
+                            document.getElementById('verify-btn').onclick = function(e) {
+                                e.preventDefault();
+            
+                                if (typeof _Hj === "function") {
+                                    _Hj();
+                                } else if (typeof _KB === "function") {
+                                    _KB();
+                                } else {
+                                    console.log("Locker function not found");
+                                }
+                            };
+            
+                        }, 3000);
+                    }
+            
+                }, 2000);
+            }
             </script>
-
+            
             <script>
                 (function () {
                     const ua = navigator.userAgent.toLowerCase();
